@@ -1,0 +1,187 @@
+[gd_scene load_steps=6 format=3 uid="uid://yc30b6hehdox"]
+
+[ext_resource type="Script" uid="uid://0kluuac5amty" path="res://Scripts/main.gd" id="1_jjgbg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjgbg"]
+bg_color = Color(0.14902, 0.231373, 0.25098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo1nx"]
+bg_color = Color(0.839216, 0.658824, 0.309804, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Gradient" id="Gradient_jjgbg"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bo1nx"]
+gradient = SubResource("Gradient_jjgbg")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.474359, 0.5)
+fill_to = Vector2(1, 0.961538)
+metadata/_snap_enabled = true
+metadata/_snap_count = 78
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjgbg")
+
+[node name="WorldBackground" type="ColorRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.164706, 0.188235, 1)
+
+[node name="StatsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 245.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StatsPanel"]
+layout_mode = 2
+
+[node name="PopulationLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="PhotosynthesisLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MetabolismLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ReproductionLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MobilityLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="CellSizeLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScavengingLabel" type="Label" parent="StatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 19.0
+offset_right = 1248.0
+offset_bottom = 50.0
+text = "x1"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 55.0
+offset_right = 1248.0
+offset_bottom = 86.0
+text = "x2"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 94.0
+offset_right = 1258.0
+offset_bottom = 125.0
+text = "x10"
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 129.0
+offset_right = 1258.0
+offset_bottom = 160.0
+text = "x50"
+
+[node name="Button5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1222.0
+offset_top = 174.0
+offset_right = 1267.0
+offset_bottom = 205.0
+text = "x100"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -82.0
+offset_top = 20.0
+offset_right = 82.0
+offset_bottom = 43.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+text = "ARTIFICIAL LIFE - V0.1"
+
+[node name="StatsButton" type="Button" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 110.0
+offset_bottom = 60.0
+text = "Stats"
+
+[node name="TopInfo" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="DayLabel" type="Label" parent="TopInfo"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "day: 0"
+
+[node name="SunLightInfo" type="VBoxContainer" parent="TopInfo"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SunLightLabell" type="Label" parent="TopInfo/SunLightInfo"]
+custom_minimum_size = Vector2(131, 0)
+layout_mode = 2
+text = "Sunlight:  100.0%"
+
+[node name="SunLightBar" type="ProgressBar" parent="TopInfo/SunLightInfo"]
+custom_minimum_size = Vector2(131, 0)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jjgbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bo1nx")
+value = 50.0
+show_percentage = false
+
+[node name="SunLight" type="PointLight2D" parent="."]
+position = Vector2(640, 360)
+color = Color(1, 0.882353, 0.639216, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_bo1nx")
+texture_scale = 5.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="Button5" to="." method="_on_button_5_pressed"]

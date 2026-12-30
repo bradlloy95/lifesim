@@ -1,0 +1,29 @@
+main.gd - starts sim
+world.gd - manages organisms and environmen
+organism - individual behavour
+	stores individual bio props
+	strores gene traits
+	draws organism
+	eventually handles enegery, repro and death
+	initial values
+		energy = 50
+		cell cize = 8
+		photo = 0.8
+		met(test) = 0.3-0.8 lives
+		met(test) = 2.0 dies
+		repro rate = 0.6
+genome.gd - genetics and mutations
+simulation - stats and controls
+
+rules
+	mechanics 					starting values
+	starting population			50
+	starting energy 			50
+	repro threshold 			100
+	repro cost 					50
+	mutation chance p gene 		2%
+	mutation strenght			+-0.1
+	max population				1,000
+	sunlight					variable
+	starting lifespan			energy dependent
+	
