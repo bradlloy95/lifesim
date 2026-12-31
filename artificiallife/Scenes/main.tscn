@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://yc30b6hehdox"]
+[gd_scene load_steps=8 format=3 uid="uid://yc30b6hehdox"]
 
 [ext_resource type="Script" uid="uid://0kluuac5amty" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="StyleBox" uid="uid://jehkqapo3bfb" path="res://UI/STYLES/mainpanels.tres" id="2_bo1nx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjgbg"]
 bg_color = Color(0.14902, 0.231373, 0.25098, 1)
@@ -28,6 +29,20 @@ fill_from = Vector2(0.474359, 0.5)
 fill_to = Vector2(1, 0.961538)
 metadata/_snap_enabled = true
 metadata/_snap_count = 78
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gbba"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.0627451, 0.113725, 0.14902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.141176, 0.27451, 0.313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -179,6 +194,253 @@ color = Color(1, 0.882353, 0.639216, 1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_bo1nx")
 texture_scale = 5.0
+
+[node name="Dashboard" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="Dashboard"]
+layout_mode = 2
+
+[node name="Header" type="PanelContainer" parent="Dashboard/MainLayout"]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8gbba")
+
+[node name="HeaderLayout" type="HBoxContainer" parent="Dashboard/MainLayout/Header"]
+layout_mode = 2
+
+[node name="SimulationTitle" type="Label" parent="Dashboard/MainLayout/Header/HeaderLayout"]
+layout_mode = 2
+text = "MICRO-ECOSYSTEM"
+
+[node name="HeaderSpacer" type="Control" parent="Dashboard/MainLayout/Header/HeaderLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SimulationStatus" type="Label" parent="Dashboard/MainLayout/Header/HeaderLayout"]
+layout_mode = 2
+text = "SIMULATION RUNNING"
+
+[node name="ContentLayout" type="HBoxContainer" parent="Dashboard/MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SimulationPanel" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.2
+theme_override_styles/panel = ExtResource("2_bo1nx")
+
+[node name="InfomationPanel" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("2_bo1nx")
+
+[node name="InformationLayout" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel"]
+layout_mode = 2
+
+[node name="OverviewTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout"]
+layout_mode = 2
+text = "SIMULATION OVERVIEW"
+
+[node name="SummaryGrid" type="GridContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="PopulationCard" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/PopulationCard"]
+layout_mode = 2
+
+[node name="PopulationTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/PopulationCard/VBoxContainer"]
+layout_mode = 2
+text = "POPULATION"
+
+[node name="PopulationValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/PopulationCard/VBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="SpeciesCard" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/SpeciesCard"]
+layout_mode = 2
+
+[node name="SpeciesTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/SpeciesCard/VBoxContainer"]
+layout_mode = 2
+text = "SPECIES"
+
+[node name="SpeciesValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/SpeciesCard/VBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="ExtinctCard" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/ExtinctCard"]
+layout_mode = 2
+
+[node name="ExtinctTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/ExtinctCard/VBoxContainer"]
+layout_mode = 2
+text = "EXTINCT"
+
+[node name="ExtinctValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/ExtinctCard/VBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="DiversityCard" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid"]
+custom_minimum_size = Vector2(0, 85)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/DiversityCard"]
+layout_mode = 2
+
+[node name="DiversityTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/DiversityCard/VBoxContainer"]
+layout_mode = 2
+text = "GENETIC DIVERSITY"
+
+[node name="DiversityValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/SummaryGrid/DiversityCard/VBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="PopulationGraphPanel" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/PopulationGraphPanel"]
+layout_mode = 2
+
+[node name="PopulationGraphTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/PopulationGraphPanel/VBoxContainer"]
+layout_mode = 2
+text = "POPULATION HISTORY"
+
+[node name="PopulationGraph" type="Control" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/PopulationGraphPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="GeneticsPanel" type="PanelContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GeneticsTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+text = "AVERAGE GENETIC TRAITS"
+
+[node name="PhotosynthesisRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="PhotosynthesisTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/PhotosynthesisRow"]
+layout_mode = 2
+text = "PHOTOSYNTHESIS"
+
+[node name="PhotosynthesisBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/PhotosynthesisRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="PhotosynthesisValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/PhotosynthesisRow"]
+layout_mode = 2
+text = "0.00"
+
+[node name="MetabolismRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MetabolismTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MetabolismRow"]
+layout_mode = 2
+text = "METABOLISM"
+
+[node name="MetabolismBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MetabolismRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="MetabolismValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MetabolismRow"]
+layout_mode = 2
+text = "0.00"
+
+[node name="MobilityRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MobilityTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MobilityRow"]
+layout_mode = 2
+text = "MOBITLITY"
+
+[node name="MobilityBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MobilityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="MobilityValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/MobilityRow"]
+layout_mode = 2
+text = "0.00"
+
+[node name="ReproductionRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ReproductionTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ReproductionRow"]
+layout_mode = 2
+text = "REPRODUCTION"
+
+[node name="ReproductionBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ReproductionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="ReproductionValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ReproductionRow"]
+layout_mode = 2
+text = "0.00"
+
+[node name="ScavengingRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScavengingTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ScavengingRow"]
+layout_mode = 2
+text = "SCAVENGING"
+
+[node name="ScavengingBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ScavengingRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="ScavengingValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/ScavengingRow"]
+layout_mode = 2
+text = "0.00"
+
+[node name="CellSizeRow" type="HBoxContainer" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="CellSizeTitle" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/CellSizeRow"]
+layout_mode = 2
+text = "CELL SIZE"
+
+[node name="CellSizeBar" type="ProgressBar" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/CellSizeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="CellSizeValue" type="Label" parent="Dashboard/MainLayout/ContentLayout/InfomationPanel/InformationLayout/GeneticsPanel/VBoxContainer/CellSizeRow"]
+layout_mode = 2
+text = "0.00"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

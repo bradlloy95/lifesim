@@ -1,9 +1,11 @@
+
 extends Node2D
 
 const DEAD_CELL_SCENE = preload("res://Scenes/dead_cell.tscn")
 const ORGANISM_SCENE = preload("res://Scenes/organism.tscn")
 const CELL_APPEARANCE = preload("res://Scripts/cell_appearance.gd")
 
+var world_size := Vector2(1280,720)
 
 # --------------------------------------------------
 # Biological properties
@@ -26,15 +28,6 @@ var appearance_seed: int
 # --------------------------------------------------
 
 var genome: Genome = Genome.new()
-
-var genes: Genome:
-	get:
-		return genome
-
-var genes_limits: Dictionary:
-	get:
-		return genome.genes_limits
-
 var genetics := Genetics.new()
 
 var species_id: int = 0
@@ -44,7 +37,6 @@ var species_id: int = 0
 # Reproduction
 # --------------------------------------------------
 
-var reproduction_threshold := 80.0
 var reproduction_cost := 50.0
 var reproduction_timer := 0.0
 var reproduction_cooldown := 5.0
@@ -80,7 +72,6 @@ var next_grid_check_interval := 0.5
 var eating_range := 20.0
 var size_advantage := 1.03
 var energy_from_food := 30.0
-var has_eaten := false
 
 var hunt_timer := 0.0
 var hunt_interval := 0.5
@@ -104,10 +95,12 @@ var cached_local_sunlight := 0.5
 
 func _ready() -> void:
 	add_to_group("organisms")
+
 	if species_id == 0:
 		species_id = get_parent().species_manager.create_species(genome)
+
 	get_parent().species_manager.add_to_population(species_id)
-	
+
 	appearance_seed = randi()
 	update_appearance()
 
@@ -130,12 +123,7 @@ func _process(delta: float) -> void:
 
 	if sunlight_check_timer >= sunlight_check_interval:
 		sunlight_check_timer -= sunlight_check_interval
-
-		var previous_sunlight = cached_local_sunlight
 		cached_local_sunlight = get_local_sunlight()
-
-		#if not is_equal_approx(previous_sunlight, cached_local_sunlight):
-			#update_appearance()
 
 	# Energy gain from photosynthesis
 	var local_sunlight = cached_local_sunlight
@@ -264,8 +252,6 @@ func hunt() -> void:
 			continue
 
 		energy += energy_from_food
-		has_eaten = true
-
 		organism.die()
 		return
 
@@ -295,7 +281,6 @@ func scavenge() -> void:
 					max_energy
 				)
 
-				has_eaten = true
 				return
 
 
@@ -350,12 +335,12 @@ func reproduce() -> void:
 			)
 
 			offspring.genome.set_gene(gene, mutated_value)
-			
+
 	offspring.species_id = get_parent().species_manager.classify_offspring(
 		offspring.genome,
 		species_id
 	)
-	
+
 	get_parent().add_child(offspring)
 
 
@@ -379,7 +364,7 @@ func update_movement(delta: float) -> void:
 
 	position += movement_direction * movement_speed * delta
 
-	var world_size = get_viewport_rect().size
+	
 
 	position.x = clampf(position.x, 20.0, world_size.x - 20.0)
 	position.y = clampf(position.y, 50.0, world_size.y - 50.0)

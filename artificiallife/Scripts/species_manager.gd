@@ -1,3 +1,4 @@
+
 class_name SpeciesManager
 extends RefCounted
 
@@ -7,6 +8,7 @@ var next_species_id := 1
 
 # Genetic distance required to establish a new species
 var speciation_threshold := 0.05
+
 
 func calculate_genetic_fingerprint(genome: Genome) -> float:
 	var total := 0.0
@@ -37,12 +39,12 @@ func create_species(genome: Genome) -> int:
 
 	for gene_name in genome.genes_limits:
 		founding_genes[gene_name] = genome.get_gene(gene_name)
-	
+
 	var species_colour = Color.from_hsv(
-	randf(),
-	0.75,
-	0.9
-)
+		randf(),
+		0.75,
+		0.9
+	)
 
 	species[species_id] = {
 		"fingerprint": calculate_genetic_fingerprint(genome),
@@ -54,7 +56,8 @@ func create_species(genome: Genome) -> int:
 	print("New species discovered: ", species_id)
 
 	return species_id
-	
+
+
 func calculate_genetic_distance(
 	genome: Genome,
 	species_id: int
@@ -118,12 +121,6 @@ func add_to_population(species_id: int) -> void:
 	if species.has(species_id):
 		species[species_id]["population"] += 1
 
-		#print(
-			#"Species ", species_id,
-			#" population: ",
-			#species[species_id]["population"]
-		#)
-
 
 func remove_from_population(species_id: int) -> void:
 	if species.has(species_id):
@@ -131,14 +128,3 @@ func remove_from_population(species_id: int) -> void:
 			0,
 			species[species_id]["population"] - 1
 		)
-
-		var population = species[species_id]["population"]
-
-		#print(
-			#"Species ", species_id,
-			#" population: ",
-			#population
-		#)
-#
-		#if population == 0:
-			#print("SPECIES EXTINCT: ", species_id)
