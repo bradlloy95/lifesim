@@ -4,3 +4,5 @@
 
 [node name="Organism" type="Node2D"]
 script = ExtResource("1_lc5wc")
+
+[node name="CellSprite" type="Sprite2D" parent="."]
